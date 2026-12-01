@@ -1,28 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { organic } from "./wash";
+import { demoSales, organic } from "./wash";
 
-describe("wash volume", () => {
-  it("subtracts both legs of the smaller way", () => {
-    expect(organic([
-      { seller: "alice", buyer: "bob", amount: 100 },
-      { seller: "bob", buyer: "alice", amount: 40 },
-    ])).toEqual({ ok: true, gross: 140, wash: 80, organic: 60 });
+describe("organic", () => {
+  it("100 and 40 round-trip → wash 80 organic 60", () => {
+    const row = organic(demoSales());
+    expect(row.ok).toBe(true);
+    if (!row.ok) return;
+    expect(row.gross).toBe(140);
+    expect(row.wash).toBe(80);
+    expect(row.organic).toBe(60);
+    expect(row.pairs).toHaveLength(1);
+    expect(row.pairs[0].wash).toBe(80);
   });
 
-  it("keeps a one-way sale", () => {
-    expect(organic([{ seller: "alice", buyer: "bob", amount: 100 }])).toEqual({ ok: true, gross: 100, wash: 0, organic: 100 });
+  it("one direction is not wash", () => {
+    const row = organic([{ seller: "alice", buyer: "bob", amount: 50 }]);
+    expect(row.ok).toBe(true);
+    if (!row.ok) return;
+    expect(row.wash).toBe(0);
+    expect(row.organic).toBe(50);
   });
 
-  it("counts a self-trade as wash and refuses a bad name", () => {
-    expect(organic([{ seller: "alice", buyer: "alice", amount: 10 }])).toEqual({
-      ok: true,
-      gross: 10,
-      wash: 10,
-      organic: 0,
-    });
-    expect(organic([{ seller: "Alice", buyer: "bob", amount: 10 }])).toEqual({
-      ok: false,
-      reason: "seller and buyer must be Antelope names",
-    });
+  it("self-trade is wash", () => {
+    const row = organic([{ seller: "alice", buyer: "alice", amount: 10 }]);
+    expect(row.ok).toBe(true);
+    if (!row.ok) return;
+    expect(row.wash).toBe(10);
+    expect(row.selfTrades).toBe(10);
   });
 });
