@@ -11,18 +11,19 @@ The course is [EDUCATION.md](./EDUCATION.md).
 
 | Piece | Role |
 | --- | --- |
-| `src/wash.ts` | The pure rules |
-| `src/wash.test.ts` | The claims in the verification log |
+| `src/wash.ts` | `organic()` with per-pair breakdown + fixtures |
+| `src/wash.test.ts` | 100/40, one-way, self-trade |
 | `src/usecases.ts` | HTTP requests, built and not sent |
-| `src/api.ts` | The same unsent WAX query builders as the other educational repos |
-| `src/Demo.tsx` | Offline page |
+| `src/api.ts` | Unsent WAX query builders |
+| `src/Demo.tsx` | Scenario picker + pair list |
+| [docs/API-USAGE.md](docs/API-USAGE.md) | Optional sales sample is not this math |
 | `docs/PRIOR-SCOPE.md` | The July README. It describes a product this tree does not ship |
 
 `npm test` runs the rules. `npm run dev` opens the page.
 
 ## Where the neighboring idea lives
 
-A time-window flag, without this integer subtraction, lives in `wax-wash-trading-deduplicator` (3600 seconds still flags, 3601 does not). `wax-nft-wash-trading-pattern-flag` is a third predicate. This repo does not decide that a pair is suspicious. It only subtracts. The July product description is in `docs/PRIOR-SCOPE.md` and is not what this tree does.
+A time-window reverse-pair flag lives in [wax-nft-wash-trading-pattern-flag](https://github.com/pixel-journey/wax-nft-wash-trading-pattern-flag). This repo does not decide that a pair is suspicious. It only subtracts matched two-way volume. The July product description is in `docs/PRIOR-SCOPE.md` and is not what this tree does.
 
 ## Queries
 
