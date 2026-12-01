@@ -3,7 +3,7 @@
 **Trust label:** `educational-reference`  
 **Catalog:** [wax-ecosystem-blueprint-catalog](https://github.com/pixel-journey/wax-ecosystem-blueprint-catalog)
 
-alice to bob for 100 and bob to alice for 40. Wash is 80. Organic is 60. One direction is not wash. A self-trade of 10 is wash 10 and organic 0. `Alice` is refused: names are `a-z`, `1-5`, and dots, with no trim. No market is scanned. There is no clock.
+alice to bob for 100 and bob to alice for 40. Wash is 80. Organic is 60. Residual on the larger leg is 60. Wash share is 80/140. One direction is not wash. A self-trade of 10 is wash 10 and organic 0. `Alice` is refused: names are `a-z`, `1-5`, and dots, with no trim. No market is scanned. There is no clock.
 
 The course is [EDUCATION.md](./EDUCATION.md).
 
@@ -11,7 +11,7 @@ The course is [EDUCATION.md](./EDUCATION.md).
 
 | Piece | Role |
 | --- | --- |
-| `src/wash.ts` | `organic()` with per-pair breakdown + fixtures |
+| `src/wash.ts` | `organic()` with per-pair wash, **residual**, **washShare** |
 | `src/wash.test.ts` | 100/40, one-way, self-trade |
 | `src/usecases.ts` | HTTP requests, built and not sent |
 | `src/api.ts` | Unsent WAX query builders |
