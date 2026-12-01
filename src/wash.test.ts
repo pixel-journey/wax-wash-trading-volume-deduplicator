@@ -9,8 +9,10 @@ describe("organic", () => {
     expect(row.gross).toBe(140);
     expect(row.wash).toBe(80);
     expect(row.organic).toBe(60);
+    expect(row.washShare).toBeCloseTo(80 / 140);
     expect(row.pairs).toHaveLength(1);
     expect(row.pairs[0].wash).toBe(80);
+    expect(row.pairs[0].residual).toBe(60);
   });
 
   it("one direction is not wash", () => {
@@ -19,6 +21,7 @@ describe("organic", () => {
     if (!row.ok) return;
     expect(row.wash).toBe(0);
     expect(row.organic).toBe(50);
+    expect(row.pairs).toHaveLength(0);
   });
 
   it("self-trade is wash", () => {
@@ -27,5 +30,6 @@ describe("organic", () => {
     if (!row.ok) return;
     expect(row.wash).toBe(10);
     expect(row.selfTrades).toBe(10);
+    expect(row.washShare).toBe(1);
   });
 });
