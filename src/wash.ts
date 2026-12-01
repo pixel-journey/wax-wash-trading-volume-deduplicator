@@ -14,6 +14,8 @@ export type PairWash = {
   back: number;
   /** 2 * min(forward, back) — both legs counted in wash. */
   wash: number;
+  /** Unmatched remainder on the larger direction (not counted as wash). */
+  residual: number;
 };
 
 export type OrganicResult =
@@ -23,6 +25,8 @@ export type OrganicResult =
       gross: number;
       wash: number;
       organic: number;
+      /** wash / gross when gross > 0, else 0. */
+      washShare: number;
       /** Per unordered account pair that had both directions. */
       pairs: PairWash[];
       selfTrades: number;
@@ -68,13 +72,29 @@ export function organic(sales: readonly Sale[]): OrganicResult {
     const forward = dir.get(`${low}|${high}`) ?? 0;
     const back = dir.get(`${high}|${low}`) ?? 0;
     if (forward > 0 && back > 0) {
-      const pairWash = 2 * Math.min(forward, back);
+      const matched = Math.min(forward, back);
+      const pairWash = 2 * matched;
       wash += pairWash;
-      pairs.push({ low, high, forward, back, wash: pairWash });
+      pairs.push({
+        low,
+        high,
+        forward,
+        back,
+        wash: pairWash,
+        residual: Math.abs(forward - back),
+      });
     }
   }
   pairs.sort((a, b) => b.wash - a.wash);
-  return { ok: true, gross, wash, organic: gross - wash, pairs, selfTrades };
+  return {
+    ok: true,
+    gross,
+    wash,
+    organic: gross - wash,
+    washShare: gross === 0 ? 0 : wash / gross,
+    pairs,
+    selfTrades,
+  };
 }
 
 /** README fixture: 100 one way, 40 back → wash 80, organic 60. */
