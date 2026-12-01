@@ -14,8 +14,8 @@ export function Demo() {
       <p className="kicker">Educational reference</p>
       <h1>Round trips leave the organic side</h1>
       <p className="lede">
-        100 one way and 40 back. Wash is 80. Organic is 60. No market is scanned. There is no
-        clock — see{" "}
+        100 one way and 40 back. Wash is 80. Organic is 60. Residual on the larger leg is 60.
+        No market is scanned. There is no clock — see{" "}
         <a href="https://github.com/pixel-journey/wax-nft-wash-trading-pattern-flag">
           pattern-flag
         </a>{" "}
@@ -40,14 +40,16 @@ export function Demo() {
         <section>
           <p>
             gross <strong>{row.gross}</strong>, wash <strong>{row.wash}</strong>, organic{" "}
-            <strong>{row.organic}</strong>
+            <strong>{row.organic}</strong>, wash share{" "}
+            <strong>{(row.washShare * 100).toFixed(1)}%</strong>
             {row.selfTrades > 0 ? `, self ${row.selfTrades}` : ""}
           </p>
           {row.pairs.length > 0 ? (
             <ul>
               {row.pairs.map((p) => (
                 <li key={`${p.low}-${p.high}`}>
-                  {p.low}↔{p.high}: {p.forward} / {p.back} → wash {p.wash}
+                  {p.low}↔{p.high}: {p.forward} / {p.back} → wash {p.wash}, residual{" "}
+                  {p.residual}
                 </li>
               ))}
             </ul>
