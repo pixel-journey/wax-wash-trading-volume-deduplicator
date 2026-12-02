@@ -18,19 +18,19 @@ export type PairWash = {
   residual: number;
 };
 
-export type OrganicResult =
-  | { ok: false; reason: string }
-  | {
-      ok: true;
-      gross: number;
-      wash: number;
-      organic: number;
-      /** wash / gross when gross > 0, else 0. */
-      washShare: number;
-      /** Per unordered account pair that had both directions. */
-      pairs: PairWash[];
-      selfTrades: number;
-    };
+export type OrganicOk = {
+  ok: true;
+  gross: number;
+  wash: number;
+  organic: number;
+  /** wash / gross when gross > 0, else 0. */
+  washShare: number;
+  /** Per unordered account pair that had both directions. */
+  pairs: PairWash[];
+  selfTrades: number;
+};
+
+export type OrganicResult = { ok: false; reason: string } | OrganicOk;
 
 export function organic(sales: readonly Sale[]): OrganicResult {
   if (sales.length < 1 || sales.length > 30) {
@@ -95,6 +95,24 @@ export function organic(sales: readonly Sale[]): OrganicResult {
     pairs,
     selfTrades,
   };
+}
+
+/**
+ * Two sale lists side by side. washDelta is a.wash - b.wash.
+ * Not a market scan.
+ */
+export function compareOrganic(
+  a: readonly Sale[],
+  b: readonly Sale[]
+):
+  | { ok: false; reason: string }
+  | { ok: true; a: OrganicOk; b: OrganicOk; washDelta: number; aMoreWash: boolean } {
+  const left = organic(a);
+  if (!left.ok) return left;
+  const right = organic(b);
+  if (!right.ok) return right;
+  const washDelta = left.wash - right.wash;
+  return { ok: true, a: left, b: right, washDelta, aMoreWash: washDelta > 0 };
 }
 
 /** README fixture: 100 one way, 40 back → wash 80, organic 60. */
