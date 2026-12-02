@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demoSales, organic } from "./wash";
+import { compareOrganic, demoSales, organic } from "./wash";
 
 describe("organic", () => {
   it("100 and 40 round-trip → wash 80 organic 60", () => {
@@ -31,5 +31,14 @@ describe("organic", () => {
     expect(row.wash).toBe(10);
     expect(row.selfTrades).toBe(10);
     expect(row.washShare).toBe(1);
+  });
+
+  it("compareOrganic ranks the round trip above a one-way sale", () => {
+    const row = compareOrganic(demoSales(), [{ seller: "alice", buyer: "bob", amount: 50 }]);
+    expect(row.ok).toBe(true);
+    if (!row.ok) return;
+    expect(row.aMoreWash).toBe(true);
+    expect(row.washDelta).toBe(80);
+    expect(row.b.wash).toBe(0);
   });
 });
